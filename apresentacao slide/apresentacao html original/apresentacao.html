@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Apresentação Aliança Cristã</title>
+    <!-- Removemos o style.css para a apresentação não "quebrar" -->
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #0a5223; display: flex; align-items: center; justify-content: center; height: 100vh; color: #333; }
+        .slide { display: none; width: 70%; background: #ffffff; padding: 60px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; }
+        .slide.active { display: block; }
+        h1 { color: #0a5223; }
+        button { padding: 15px 30px; margin-top: 30px; cursor: pointer; background: #198754; color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; }
+        button:hover { background: #0a5223; }
+    </style>
+</head>
+<body>
+
+    <div class="slide active">
+        <img src="C:/xampp/htdocs/projeto_rede_crista/img/logo.jpeg" alt="Logo Rede Cristã" style="max-width: 300px; height: auto; display: block; margin: 0 auto;">
+        <button onclick="nextSlide()">Começar Apresentação</button>
+    </div>
+
+
+
+    <div class="slide">
+        <h1>ALIANÇA CRISTÃ 100% RS</h1>
+        <p>Sistema de Gestão de credenciamento de igrejas</p>
+        <p>desenvolvido por FEILSTRICKER INFO</p>
+        <button onclick="nextSlide()">Proximo</button>
+    </div>
+
+    <div class="slide">
+        <h2>O Problema</h2>
+        <p>Burocracia, comunicação fragmentada e falta de histórico das solicitações.</p>
+        <button onclick="nextSlide()">Proximo</button>
+    </div>
+
+    <div class="slide">
+        <h2>A Solução</h2>
+        <p>Plataforma web centralizada, regionalizada e intuitiva.</p>
+        <p>Para pasotres e regionais com botoens de facil acesso como</p>
+        <p>o botao de solicitações e o dos grupos de whatsapp que é direcionado por regionais</p>
+        <button onclick="nextSlide()">Proximo</button>
+    </div>
+
+    <div class="slide">
+        <h2>Como Funciona</h2>
+        <p>A platafomra conecta pastores a uma rede central via banco de dados</p>
+        <p>os regionais acessao a plataforma via administrador. assim podem direcionar.</p>
+        <p>solicitações, negalas e aprovalas. ver em tempo real a localizacao das igrejas</p>
+        <p>alem de terem comandos administrativos como publicacoens de newslether entre outros </p>
+        <button onclick="nextSlide()">Proximo</button>
+    </div>
+
+    <div class="slide">
+        <h2>Como se Cadastrar</h2>
+        <p>acessa o qr code que esta nas mesas. e entre no nosso site</p>
+        <p>entre em cadastre-se e entao coloque os dados da sua igrejas</p>
+        <p>Não se preocupe com seus dados. eles sao criptografados. e seguem as normas da lei de proteção de dados LGPD</p>
+        <p>escolha sua cidade, coloque as informaçõens complementares e escolha seu email e senha para acessar </p>
+         <p>Guarde seu email e senha NESTA FASE DO PROJETO ELE AINDA NAO PODE SER RECUPERADO!</p>
+        <button onclick="nextSlide()">Proximo</button>
+    </div>
+
+    <div class="slide">
+        <h2>Demonstração ao Vivo</h2>
+        <p>Vamos demonstrar o sistema funcionando!</p>
+        <button onclick="window.location.href='C:/xampp/htdocs/projeto_rede_crista/home.html'">Abrir Sistema</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+    </script>
+</body>
+</html>

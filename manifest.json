@@ -1,0 +1,21 @@
+{
+  "name": "Rede Cristã RS",
+  "short_name": "Rede Cristã",
+  "description": "Sistema de Credenciamento da Rede Cristã",
+  "start_url": "/login.php",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#198754",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

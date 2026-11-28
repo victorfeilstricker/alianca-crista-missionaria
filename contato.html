@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Chamando o nosso super arquivo CSS -->
+    <link rel="stylesheet" href="style.css?v=novo">
+</head>
+<body>
+
+    <!-- Cabeçalho (Troquei Benefícios por Contato no menu) -->
+    <header>
+        <div class="logo">
+              <img src="img/logo.png" alt="Bandeira do Rio Grande do Sul" style="max-width: 95px; border-radius: 15px; box-shadow: 0 8px 20px">
+        </div>
+        <nav>
+            <ul>
+               <li><a href="home.html">HOME</a></li>
+                <li><a href="sobre.html">SOBRE NÓS</a></li>
+                <li><a href="LGPD.html">SOBRE LGPD</a></li>
+                <li><a href="newsletter.php">NOTÍCIAS</a></li>
+                <li><a href="cadastro.html">CADASTRE-SE</a></li>
+                <li><a href="login.php">LOGIN</a></li>
+                <li><a href="feed.php">POSTAGENS</a></li>
+                <li><a href="lives.php">LIVES</a></li>
+                <li><a href="login-admin.php" style="color: var(--azul-claro);">ADMINISTRATIVO</a></li>
+                <li><a href="contato.html">CONTATO</a></li>
+            </ul>
+        </nav>
+    </header>
+    </header>
+
+    <main class="main-cadastro"> <!-- Reaproveitando a classe de fundo do cadastro -->
+        <div class="container-cadastro"> <!-- Reaproveitando o cartão branco -->
+            
+            <div class="cabecalho-cadastro">
+                <h2>Fale Conosco</h2>
+                <p>Tem dúvidas sobre o credenciamento? Preencha o formulário abaixo e nossa equipe entrará em contato.</p>
+            </div>
+
+            <form action="#" method="POST">
+                
+                <div class="sessao-form">
+                    
+                    <div class="grupo-input">
+                        <label>Nome Completo</label>
+                        <input type="text" placeholder="Digite seu nome ou da sua igreja">
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="grupo-input">
+                            <label>E-mail</label>
+                            <input type="email" placeholder="seuemail@exemplo.com">
+                        </div>
+                        <div class="grupo-input">
+                            <label>Telefone / WhatsApp</label>
+                            <input type="text" placeholder="(  ) _____-____">
+                        </div>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label>Assunto</label>
+                        <select>
+                            <option value="">Selecione um assunto...</option>
+                            <option value="duvida">Dúvidas sobre o Credenciamento</option>
+                            <option value="suporte">Suporte ao Painel</option>
+                            <option value="sugestao">Sugestões ou Elogios</option>
+                            <option value="outro">Outro assunto</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label>Mensagem</label>
+                        <!-- Textarea é a tag para caixas de texto grandes -->
+                        <textarea rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-cadastrar-igreja">ENVIAR MENSAGEM</button>
+
+            </form>
+            
+            <!-- Informações de Contato Direto -->
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--cinza-claro);">
+                <p style="color: #666; font-size: 14px;">Ou envie um e-mail diretamente para:</p>
+                <p style="color: var(--azul-escuro); font-weight: bold; font-size: 16px; margin-top: 5px;">Aliancacristapelors@gmail.com</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+         <div>
+             <a href="index.html">HOME</a>
+            <a href="sobre.html">SOBRE NÓS</a>
+            <a href="como-funicona.html">COMO FUNCIONA</a>
+            <a href="cadastro.html">CADASTRE-SE</a>
+            <a href="login.html">LOGIN</a>
+            <a href="login-admin.html" style="color: var(--azul-claro);">ADMINISTRATIVO</a>
+            <a href="contato.html">CONTATO</a>
+        </div>
+        <div>
+            <p>Iinstitutoaliancacrista@gmail.com</p>
+            <p>&copy; 2026 Instituto aliança Cristã. Todos os direitos reservados.</p>
+        </div>
+        </div>
+    </footer>
+
+</body>
+</html>

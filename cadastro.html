@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=novo">
+</head>
+<body>
+
+<body>
+
+    <header>
+        <div class="logo">
+              <img src="img/logo.png" alt="Bandeira do Rio Grande do Sul" style="max-width: 95px; border-radius: 15px; box-shadow: 0 8px 20px">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="sobre.html">SOBRE NÓS</a></li>
+                <li><a href="como-funicona.html">SOBRE LGPD</a></li>
+                <li><a href="newsletter.php">NOTÍCIAS</a></li>
+                <li><a href="cadastro.html">CADASTRE-SE</a></li>
+                <li><a href="login.php">LOGIN</a></li>
+                <li><a href="feed.php">POSTAGENS</a></li>
+                <li><a href="lives.php">LIVES</a></li>
+                <li><a href="login-admin.php" style="color: var(--azul-claro);">ADMINISTRATIVO</a></li>
+                <li><a href="contato.html">CONTATO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-cadastro">
+        <div class="container-cadastro">
+            
+            <div class="cabecalho-cadastro">
+                <h2>CADASTRO DE CREDENCIAMENTO</h2>
+                <p>Preencha os dados abaixo para iniciar o processo.</p>
+            </div>
+
+                <!-- O formulário ABRE aqui -->
+                <form action="login_processar_igreja.php" method="POST" enctype="multipart/form-data">
+                    <!-- CÍRCULO DE FOTO DE PERFIL -->
+                    <div class="container-foto">
+                        <!-- O input fica escondido, mas tem um id="foto_upload" -->
+                        <input type="file" name="foto_upload" id="foto_upload" accept="image/png, image/jpeg" class="input-escondido">
+                        
+                        <!-- A label aponta para o ID do input. Quando clica nela, abre a pasta! -->
+                        <label for="foto_upload" class="circulo-foto">
+                            <span class="sinal-mais">+</span>
+                        </label>
+                        
+                        <p class="texto-foto">Adicione sua foto (opcional)</p>
+                    </div>
+
+                    <!-- A DIV DE BAIXO -->
+                    <div style="background: white; padding: 20px; ">
+
+                <div class="sessao-form">
+                    <h3>DADOS DO LÍDER E INSTITUIÇÃO</h3>
+                    <div class="grupo-input">
+                        <label>Nome do Pastor (Líder Responsável)</label>
+                        <input type="text" name="nome_pastor" required placeholder="Ex: Pastor João da Silva">
+                    </div>
+                    <div class="grupo-input">
+                        <label>Nome da Igreja ou Ministério</label>
+                        <input type="text" name="nome_igreja" required placeholder="Ex: Igreja Batista Central de São Leopoldo">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="indicacao">Você foi indicado? Digite abaixo:</label>
+                        <input type="text" name="indicacao" id="indicacao" placeholder="Nome de quem indicou...">
+                    </div>
+                </div>
+
+                <div class="sessao-form">
+                    <h3>LOCALIZAÇÃO DA INSTITUIÇÃO</h3>
+                    <div class="grupo-input">
+                        <label>Endereço Completo</label>
+                        <input type="text" name="endereco" required>
+                    </div>
+                    <div class="linha-dupla">
+                        <div class="grupo-input">
+                            <label>Estado</label>
+                            <select name="estado"><option value="RS">RS</option></select>
+                        </div>
+                        <div class="grupo-input">
+                            <label>Município</label>
+                            <select name="cidade" id="cidade" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ccc;">
+                            <option value="" disabled selected>Selecione sua cidade...</option>
+
+                            <optgroup label="Região Norte">
+                                <option value="Aratiba">Aratiba</option>
+                                <option value="Áurea">Áurea</option>
+                                <option value="Barão de Cotegipe">Barão de Cotegipe</option>
+                                <option value="Barra do Rio Azul">Barra do Rio Azul</option>
+                                <option value="Benjamim Constant do Sul">Benjamim Constant do Sul</option>
+                                <option value="Campinas do Sul">Campinas do Sul</option>
+                                <option value="Carlos Gomes">Carlos Gomes</option>
+                                <option value="Centenário">Centenário</option>
+                                <option value="Entre Rios do Sul">Entre Rios do Sul</option>
+                                <option value="Erebango">Erebango</option>
+                                <option value="Erechim">Erechim</option>
+                                <option value="Erval">Erval</option>
+                                <option value="Grande Estação">Grande Estação</option>
+                                <option value="Faxinalzinho">Faxinalzinho</option>
+                                <option value="Floriano Peixoto">Floriano Peixoto</option>
+                                <option value="Gaurama">Gaurama</option>
+                                <option value="Getúlio Vargas">Getúlio Vargas</option>
+                                <option value="Ipiranga do Sul">Ipiranga do Sul</option>
+                                <option value="Itatiba do Sul">Itatiba do Sul</option>
+                                <option value="Jacutinga">Jacutinga</option>
+                                <option value="Marcelino Ramos">Marcelino Ramos</option>
+                                <option value="Mariano Moro">Mariano Moro</option>
+                                <option value="Ponte Preta">Ponte Preta</option>
+                                <option value="São Valentim">São Valentim</option>
+                                <option value="Severiano de Almeida">Severiano de Almeida</option>
+                                <option value="Três Arroios">Três Arroios</option>
+                                <option value="Viadutos">Viadutos</option>
+                            </optgroup>
+
+                            <optgroup label="Alto do Jacuí">
+                                <option value="Alto Alegre">Alto Alegre</option>
+                                <option value="Campos Borges">Campos Borges</option>
+                                <option value="Colorado">Colorado</option>
+                                <option value="Cruz Alta">Cruz Alta</option>
+                                <option value="Espumoso">Espumoso</option>
+                                <option value="Fortaleza dos Valos">Fortaleza dos Valos</option>
+                                <option value="Ibirapuitã">Ibirapuitã</option>
+                                <option value="Ibirubá">Ibirubá</option>
+                                <option value="Lagoa dos Três Cantos">Lagoa dos Três Cantos</option>
+                                <option value="Mormaço">Mormaço</option>
+                                <option value="Não-me-Toque">Não-me-Toque</option>
+                                <option value="Quinze de Novembro">Quinze de Novembro</option>
+                                <option value="Saldanha Marinho">Saldanha Marinho</option>
+                                <option value="Salto do Jacuí">Salto do Jacuí</option>
+                                <option value="Santa Bárbara do Sul">Santa Bárbara do Sul</option>
+                                <option value="Selbach">Selbach</option>
+                                <option value="Tapera">Tapera</option>
+                                <option value="Victor Graeff">Victor Graeff</option>
+                            </optgroup>
+
+                            <optgroup label="Região Campanha">
+                                <option value="Bagé">Bagé</option>
+                                <option value="Caçapava do Sul">Caçapava do Sul</option>
+                                <option value="Candiota">Candiota</option>
+                                <option value="Dom Pedrito">Dom Pedrito</option>
+                                <option value="Hulha Negra">Hulha Negra</option>
+                                <option value="Lavras do Sul">Lavras do Sul</option>
+                            </optgroup>
+
+                            <optgroup label="Região Central">
+                                <option value="Agudo">Agudo</option>
+                                <option value="Cacequi">Cacequi</option>
+                                <option value="Cachoeira do Sul">Cachoeira do Sul</option>
+                                <option value="Cerro Branco">Cerro Branco</option>
+                                <option value="Dilermando de Aguiar">Dilermando de Aguiar</option>
+                                <option value="Dona Francisca">Dona Francisca</option>
+                                <option value="Faxinal do Soturno">Faxinal do Soturno</option>
+                                <option value="Formigueiro">Formigueiro</option>
+                                <option value="Itaara">Itaara</option>
+                                <option value="Ivorá">Ivorá</option>
+                                <option value="Jaguari">Jaguari</option>
+                                <option value="Jari">Jari</option>
+                                <option value="Júlio de Castilhos">Júlio de Castilhos</option>
+                                <option value="Mata">Mata</option>
+                                <option value="Nova Esperança do Sul">Nova Esperança do Sul</option>
+                                <option value="Nova Palma">Nova Palma</option>
+                                <option value="Novo Cabrais">Novo Cabrais</option>
+                                <option value="Paraíso do Sul">Paraíso do Sul</option>
+                                <option value="Pinhal Grande">Pinhal Grande</option>
+                                <option value="Quevedos">Quevedos</option>
+                                <option value="Restinga Seca">Restinga Seca</option>
+                                <option value="Santa Maria">Santa Maria</option>
+                                <option value="Santiago">Santiago</option>
+                                <option value="São Francisco de Assis">São Francisco de Assis</option>
+                                <option value="São João do Polesine">São João do Polesine</option>
+                                <option value="São Martinho da Serra">São Martinho da Serra</option>
+                                <option value="São Pedro do Sul">São Pedro do Sul</option>
+                                <option value="São Sepé">São Sepé</option>
+                                <option value="São Vicente do Sul">São Vicente do Sul</option>
+                                <option value="Silveira Martins">Silveira Martins</option>
+                                <option value="Toropi">Toropi</option>
+                                <option value="Tupanciretã">Tupanciretã</option>
+                                <option value="Unistalda">Unistalda</option>
+                                <option value="Vila Nova do Sul">Vila Nova do Sul</option>
+                            </optgroup>
+
+                            <optgroup label="Região Centro Sul">
+                                <option value="Arambaré">Arambaré</option>
+                                <option value="Arroio dos Ratos">Arroio dos Ratos</option>
+                                <option value="Barão do Triunfo">Barão do Triunfo</option>
+                                <option value="Barra do Ribeiro">Barra do Ribeiro</option>
+                                <option value="Butiá">Butiá</option>
+                                <option value="Camaquã">Camaquã</option>
+                                <option value="Cerro Grande do Sul">Cerro Grande do Sul</option>
+                                <option value="Charqueadas">Charqueadas</option>
+                                <option value="Chuvisca">Chuvisca</option>
+                                <option value="Dom Feliciano">Dom Feliciano</option>
+                                <option value="Mariana Pimentel">Mariana Pimentel</option>
+                                <option value="Minas do Leão">Minas do Leão</option>
+                                <option value="São Jerônimo">São Jerônimo</option>
+                                <option value="Sentinela do Sul">Sentinela do Sul</option>
+                                <option value="Sertão Santana">Sertão Santana</option>
+                                <option value="Tapes">Tapes</option>
+                            </optgroup>
+
+                            <optgroup label="Região Fronteira Noroeste">
+                                <option value="Alecrim">Alecrim</option>
+                                <option value="Alegria">Alegria</option>
+                                <option value="Boa Vista do Buricá">Boa Vista do Buricá</option>
+                                <option value="Campina das Missões">Campina das Missões</option>
+                                <option value="Cândido Godói">Cândido Godói</option>
+                                <option value="Doutor Maurício Cardoso">Doutor Maurício Cardoso</option>
+                                <option value="Horizontina">Horizontina</option>
+                                <option value="Independência">Independência</option>
+                                <option value="Nova Calendária">Nova Calendária</option>
+                                <option value="Novo Machado">Novo Machado</option>
+                                <option value="Porto Lucena">Porto Lucena</option>
+                                <option value="Porto Mauá">Porto Mauá</option>
+                                <option value="Porto Vera Cruz">Porto Vera Cruz</option>
+                                <option value="Santa Rosa">Santa Rosa</option>
+                                <option value="Santo Cristo">Santo Cristo</option>
+                                <option value="São José do Inhacorá">São José do Inhacorá</option>
+                                <option value="Senador Salgado Filho">Senador Salgado Filho</option>
+                                <option value="Três de Maio">Três de Maio</option>
+                                <option value="Tucunduva">Tucunduva</option>
+                                <option value="Tuparendi">Tuparendi</option>
+                            </optgroup>
+
+                            <optgroup label="Região Fronteira Oeste">
+                                <option value="Alegrete">Alegrete</option>
+                                <option value="Barra do Quaraí">Barra do Quaraí</option>
+                                <option value="Itaqui">Itaqui</option>
+                                <option value="Maçambará">Maçambará</option>
+                                <option value="Manuel Viana">Manuel Viana</option>
+                                <option value="Quaraí">Quaraí</option>
+                                <option value="Rosário do Sul">Rosário do Sul</option>
+                                <option value="Santana do Livramento">Santana do Livramento</option>
+                                <option value="São Borja">São Borja</option>
+                                <option value="São Gabriel">São Gabriel</option>
+                                <option value="Uruguaiana">Uruguaiana</option>
+                            </optgroup>
+
+                            <optgroup label="Região Hortênsias">
+                                <option value="Bom Jesus">Bom Jesus</option>
+                                <option value="Cambará do Sul">Cambará do Sul</option>
+                                <option value="Canela">Canela</option>
+                                <option value="Gramado">Gramado</option>
+                                <option value="Jaquirana">Jaquirana</option>
+                                <option value="Nova Petrópolis">Nova Petrópolis</option>
+                                <option value="São Francisco de Paula">São Francisco de Paula</option>
+                                <option value="São José dos Ausentes">São José dos Ausentes</option>
+                            </optgroup>
+
+                            <optgroup label="Região Litoral">
+                                <option value="Arroio do Sal">Arroio do Sal</option>
+                                <option value="Balneário Pinhal">Balneário Pinhal</option>
+                                <option value="Capão da Canoa">Capão da Canoa</option>
+                                <option value="Capivari do Sul">Capivari do Sul</option>
+                                <option value="Caraá">Caraá</option>
+                                <option value="Cidreira">Cidreira</option>
+                                <option value="Dom Pedro de Alcântara">Dom Pedro de Alcântara</option>
+                                <option value="Imbé">Imbé</option>
+                                <option value="Mampituba">Mampituba</option>
+                                <option value="Maquiné">Maquiné</option>
+                                <option value="Morrinhos do Sul">Morrinhos do Sul</option>
+                                <option value="Mostardas">Mostardas</option>
+                                <option value="Osório">Osório</option>
+                                <option value="Palmares do Sul">Palmares do Sul</option>
+                                <option value="Santo Antônio da Patrulha">Santo Antônio da Patrulha</option>
+                                <option value="Terra de Areia">Terra de Areia</option>
+                                <option value="Torres">Torres</option>
+                                <option value="Tramandaí">Tramandaí</option>
+                                <option value="Três Cachoeiras">Três Cachoeiras</option>
+                                <option value="Três Forquilhas">Três Forquilhas</option>
+                                <option value="Xangri-lá">Xangri-lá</option>
+                            </optgroup>
+
+                            <optgroup label="Região Médio Alto Uruguai">
+                                <option value="Alpestre">Alpestre</option>
+                                <option value="Ametista do Sul">Ametista do Sul</option>
+                                <option value="Boa Vista das Missões">Boa Vista das Missões</option>
+                                <option value="Caiçara">Caiçara</option>
+                                <option value="Cerro Grande">Cerro Grande</option>
+                                <option value="Cristal do Sul">Cristal do Sul</option>
+                                <option value="Dois Irmãos das Missões">Dois Irmãos das Missões</option>
+                                <option value="Engenho Velho">Engenho Velho</option>
+                                <option value="Erval Seco">Erval Seco</option>
+                                <option value="Frederico Westphalen">Frederico Westphalen</option>
+                                <option value="Gramado dos Loureiros">Gramado dos Loureiros</option>
+                                <option value="Iraí">Iraí</option>
+                                <option value="Jaboticaba">Jaboticaba</option>
+                                <option value="Lajeado do Bugre">Lajeado do Bugre</option>
+                                <option value="Liberato Salzano">Liberato Salzano</option>
+                                <option value="Nonoai Novo">Nonoai Novo</option>
+                                <option value="Tiradentes">Tiradentes</option>
+                                <option value="Palmitinho">Palmitinho</option>
+                                <option value="Pinhal">Pinhal</option>
+                                <option value="Pinheirinho do Vale">Pinheirinho do Vale</option>
+                                <option value="Planalto">Planalto</option>
+                                <option value="Rio dos Índios">Rio dos Índios</option>
+                                <option value="Rodeio Bonito">Rodeio Bonito</option>
+                                <option value="Sagrada Família">Sagrada Família</option>
+                                <option value="Seberi">Seberi</option>
+                                <option value="Taquaruçu do Sul">Taquaruçu do Sul</option>
+                                <option value="Três Palmeiras">Três Palmeiras</option>
+                                <option value="Trindade do Sul">Trindade do Sul</option>
+                                <option value="Vicente Dutra">Vicente Dutra</option>
+                                <option value="Vista Alegre">Vista Alegre</option>
+                            </optgroup>
+
+                            <optgroup label="Região Metropolitano - Delta do Jacuí">
+                                <option value="Alvorada">Alvorada</option>
+                                <option value="Cachoeirinha">Cachoeirinha</option>
+                                <option value="Eldorado do Sul">Eldorado do Sul</option>
+                                <option value="Glorinha">Glorinha</option>
+                                <option value="Gravataí">Gravataí</option>
+                                <option value="Guaíba">Guaíba</option>
+                                <option value="Porto Alegre">Porto Alegre</option>
+                                <option value="Triunfo">Triunfo</option>
+                                <option value="Viamão">Viamão</option>
+                            </optgroup>
+
+                            <optgroup label="Região Missões">
+                                <option value="Bossoroca">Bossoroca</option>
+                                <option value="Caibaté">Caibaté</option>
+                                <option value="Cerro Largo">Cerro Largo</option>
+                                <option value="Dezesseis de Novembro">Dezesseis de Novembro</option>
+                                <option value="Entre-Ijuís">Entre-Ijuís</option>
+                                <option value="Eugênio de Castro">Eugênio de Castro</option>
+                                <option value="Garruchos">Garruchos</option>
+                                <option value="Giruá">Giruá</option>
+                                <option value="Guarani das Missões">Guarani das Missões</option>
+                                <option value="Itacurubi">Itacurubi</option>
+                                <option value="Pirapó">Pirapó</option>
+                                <option value="Porto Xavier">Porto Xavier</option>
+                                <option value="Roque Gonzales">Roque Gonzales</option>
+                                <option value="Salvador das Missões">Salvador das Missões</option>
+                                <option value="Santo Ângelo">Santo Ângelo</option>
+                                <option value="Santo Antônio das Missões">Santo Antônio das Missões</option>
+                                <option value="São Luiz Gonzaga">São Luiz Gonzaga</option>
+                                <option value="São Miguel das Missões">São Miguel das Missões</option>
+                                <option value="São Nicolau">São Nicolau</option>
+                                <option value="São Paulo das Missões">São Paulo das Missões</option>
+                                <option value="São Pedro do Butiá">São Pedro do Butiá</option>
+                                <option value="Sete de Setembro">Sete de Setembro</option>
+                                <option value="Ubiretama">Ubiretama</option>
+                                <option value="Vitória das Missões">Vitória das Missões</option>
+                            </optgroup>
+
+                            <optgroup label="Região Nordeste">
+                                <option value="André da Rocha">André da Rocha</option>
+                                <option value="Barracão">Barracão</option>
+                                <option value="Cacique Double">Cacique Double</option>
+                                <option value="Caseiros">Caseiros</option>
+                                <option value="Charrua Esmeralda">Charrua Esmeralda</option>
+                                <option value="Ibiaçá">Ibiaçá</option>
+                                <option value="Ibiraiaras">Ibiraiaras</option>
+                                <option value="Lagoa Vermelha">Lagoa Vermelha</option>
+                                <option value="Machadinho">Machadinho</option>
+                                <option value="Maximiliano de Almeida">Maximiliano de Almeida</option>
+                                <option value="Monte Alegre dos Campos">Monte Alegre dos Campos</option>
+                                <option value="Muitos Capões">Muitos Capões</option>
+                                <option value="Paim Filho">Paim Filho</option>
+                                <option value="Sananduva">Sananduva</option>
+                                <option value="Santo Expedito Sul">Santo Expedito Sul</option>
+                                <option value="São João da Urtiga">São João da Urtiga</option>
+                                <option value="São José do Ouro">São José do Ouro</option>
+                                <option value="Tupanci do Sul">Tupanci do Sul</option>
+                                <option value="Vacaria">Vacaria</option>
+                            </optgroup>
+
+                            <optgroup label="Região Noroeste Colonial">
+                                <option value="Ajuricaba">Ajuricaba</option>
+                                <option value="Augusto Pestana">Augusto Pestana</option>
+                                <option value="Barra do Guarita">Barra do Guarita</option>
+                                <option value="Bom Progresso">Bom Progresso</option>
+                                <option value="Braga">Braga</option>
+                                <option value="Campo Novo">Campo Novo</option>
+                                <option value="Catuípe">Catuípe</option>
+                                <option value="Chiapeta">Chiapeta</option>
+                                <option value="Condor">Condor</option>
+                                <option value="Coronel Barros">Coronel Barros</option>
+                                <option value="Coronel Bicaco">Coronel Bicaco</option>
+                                <option value="Crissiumal">Crissiumal</option>
+                                <option value="Derrubadas">Derrubadas</option>
+                                <option value="Esperança do Sul">Esperança do Sul</option>
+                                <option value="Humaitá">Humaitá</option>
+                                <option value="Ijuí">Ijuí</option>
+                                <option value="Inhacorá">Inhacorá</option>
+                                <option value="Jóia">Jóia</option>
+                                <option value="Miraguaí">Miraguaí</option>
+                                <option value="Nova Ramada">Nova Ramada</option>
+                                <option value="Panambi">Panambi</option>
+                                <option value="Pejuçara">Pejuçara</option>
+                                <option value="Redentora">Redentora</option>
+                                <option value="Santo Augusto">Santo Augusto</option>
+                                <option value="São Martinho">São Martinho</option>
+                                <option value="São Valério do Sul">São Valério do Sul</option>
+                                <option value="Sede Nova">Sede Nova</option>
+                                <option value="Tenente Portela">Tenente Portela</option>
+                                <option value="Tiradentes do Sul">Tiradentes do Sul</option>
+                                <option value="Três Passos">Três Passos</option>
+                                <option value="Vista Gaúcha">Vista Gaúcha</option>
+                            </optgroup>
+
+                            <optgroup label="Região Paranhana - Encosta da Serra">
+                                <option value="Igrejinha">Igrejinha</option>
+                                <option value="Lindolfo Collor">Lindolfo Collor</option>
+                                <option value="Morro Reuter">Morro Reuter</option>
+                                <option value="Parobé">Parobé</option>
+                                <option value="Picada Café">Picada Café</option>
+                                <option value="Presidente Lucena">Presidente Lucena</option>
+                                <option value="Riozinho">Riozinho</option>
+                                <option value="Rolante">Rolante</option>
+                                <option value="Santa Maria do Herval">Santa Maria do Herval</option>
+                                <option value="Taquara">Taquara</option>
+                                <option value="Três Coroas">Três Coroas</option>
+                            </optgroup>
+
+                            <optgroup label="Região Produção">
+                                <option value="Água Santa">Água Santa</option>
+                                <option value="Barra Funda">Barra Funda</option>
+                                <option value="Camargo">Camargo</option>
+                                <option value="Carazinho">Carazinho</option>
+                                <option value="Casca">Casca</option>
+                                <option value="Chapada Ciríaco">Chapada Ciríaco</option>
+                                <option value="Constantina">Constantina</option>
+                                <option value="Coqueiros do Sul">Coqueiros do Sul</option>
+                                <option value="Coxilha">Coxilha</option>
+                                <option value="David Canabarro">David Canabarro</option>
+                                <option value="Ernestina">Ernestina</option>
+                                <option value="Gentil">Gentil</option>
+                                <option value="Marau">Marau</option>
+                                <option value="Mato Castelhano">Mato Castelhano</option>
+                                <option value="Muliterno">Muliterno</option>
+                                <option value="Nicolau Vergueiro">Nicolau Vergueiro</option>
+                                <option value="Nova Alvorada">Nova Alvorada</option>
+                                <option value="Nova Boa Vista">Nova Boa Vista</option>
+                                <option value="Novo Barreiro">Novo Barreiro</option>
+                                <option value="Palmeira das Missões">Palmeira das Missões</option>
+                                <option value="Passo Fundo">Passo Fundo</option>
+                                <option value="Pontão">Pontão</option>
+                                <option value="Ronda Alta">Ronda Alta</option>
+                                <option value="Rondinha">Rondinha</option>
+                                <option value="Santo Antônio do Palma">Santo Antônio do Palma</option>
+                                <option value="Santo Antônio do Planalto">Santo Antônio do Planalto</option>
+                                <option value="São Domingos do Sul">São Domingos do Sul</option>
+                                <option value="São José das Missões">São José das Missões</option>
+                                <option value="Sarandi">Sarandi</option>
+                                <option value="Sertão">Sertão</option>
+                                <option value="Soledade">Soledade</option>
+                                <option value="Tapejara">Tapejara</option>
+                                <option value="Vanini">Vanini</option>
+                                <option value="Vila Lângaro">Vila Lângaro</option>
+                                <option value="Vila Maria">Vila Maria</option>
+                            </optgroup>
+
+                            <optgroup label="Região Serra">
+                                <option value="Antônio Prado">Antônio Prado</option>
+                                <option value="Bento Gonçalves">Bento Gonçalves</option>
+                                <option value="Boa Vista do Sul">Boa Vista do Sul</option>
+                                <option value="Campestre da Serra">Campestre da Serra</option>
+                                <option value="Carlos Barbosa">Carlos Barbosa</option>
+                                <option value="Caxias do Sul">Caxias do Sul</option>
+                                <option value="Cotiporã">Cotiporã</option>
+                                <option value="Fagundes Varela">Fagundes Varela</option>
+                                <option value="Farroupilha">Farroupilha</option>
+                                <option value="Flores da Cunha">Flores da Cunha</option>
+                                <option value="Garibaldi">Garibaldi</option>
+                                <option value="Guabiju">Guabiju</option>
+                                <option value="Guaporé">Guaporé</option>
+                                <option value="Ipê">Ipê</option>
+                                <option value="Montauri">Montauri</option>
+                                <option value="Monte Belo do Sul">Monte Belo do Sul</option>
+                                <option value="Nova Araçá">Nova Araçá</option>
+                                <option value="Nova Bassano">Nova Bassano</option>
+                                <option value="Nova Pádua">Nova Pádua</option>
+                                <option value="Nova Prata">Nova Prata</option>
+                                <option value="Nova Roma do Sul">Nova Roma do Sul</option>
+                                <option value="Paraí">Paraí</option>
+                                <option value="Protásio Alves">Protásio Alves</option>
+                                <option value="Santa Tereza">Santa Tereza</option>
+                                <option value="São Jorge">São Jorge</option>
+                                <option value="São Marcos">São Marcos</option>
+                                <option value="São Valentim do Sul">São Valentim do Sul</option>
+                                <option value="Serafina Corrêa">Serafina Corrêa</option>
+                                <option value="União da Serra">União da Serra</option>
+                                <option value="Veranópolis">Veranópolis</option>
+                                <option value="Vila Flores">Vila Flores</option>
+                                <option value="Vista Alegre do Prata">Vista Alegre do Prata</option>
+                            </optgroup>
+
+                            <optgroup label="Região Sul">
+                                <option value="Amaral Ferrador">Amaral Ferrador</option>
+                                <option value="Arroio Grande">Arroio Grande</option>
+                                <option value="Canguçu">Canguçu</option>
+                                <option value="Capão do Leão">Capão do Leão</option>
+                                <option value="Cerrito">Cerrito</option>
+                                <option value="Chuí">Chuí</option>
+                                <option value="Cristal">Cristal</option>
+                                <option value="Herval">Herval</option>
+                                <option value="Jaguarão">Jaguarão</option>
+                                <option value="Morro Redondo">Morro Redondo</option>
+                                <option value="Pedro Osório">Pedro Osório</option>
+                                <option value="Pelotas">Pelotas</option>
+                                <option value="Pinheiro Machado">Pinheiro Machado</option>
+                                <option value="Piratini">Piratini</option>
+                                <option value="Rio Grande">Rio Grande</option>
+                                <option value="Santa Vitória do Palmar">Santa Vitória do Palmar</option>
+                                <option value="Santana da Boa Vista">Santana da Boa Vista</option>
+                                <option value="São José do Norte">São José do Norte</option>
+                                <option value="São Lourenço do Sul">São Lourenço do Sul</option>
+                                <option value="Tavares">Tavares</option>
+                                <option value="Turuçu">Turuçu</option>
+                            </optgroup>
+
+                            <optgroup label="Região Vale do Caí">
+                                <option value="Alto Feliz">Alto Feliz</option>
+                                <option value="Barão">Barão</option>
+                                <option value="Bom Princípio">Bom Princípio</option>
+                                <option value="Brochier do Maratá">Brochier do Maratá</option>
+                                <option value="Capela de Santana">Capela de Santana</option>
+                                <option value="Feliz">Feliz</option>
+                                <option value="Harmonia">Harmonia</option>
+                                <option value="Linha Nova">Linha Nova</option>
+                                <option value="Maratá">Maratá</option>
+                                <option value="Montenegro">Montenegro</option>
+                                <option value="Pareci">Pareci</option>
+                                <option value="Novo Salvador do Sul">Novo Salvador do Sul</option>
+                                <option value="São José do Hortêncio">São José do Hortêncio</option>
+                                <option value="São Pedro da Serra">São Pedro da Serra</option>
+                                <option value="São Sebastião do Caí">São Sebastião do Caí</option>
+                                <option value="São Vendelino">São Vendelino</option>
+                                <option value="Tupandi">Tupandi</option>
+                                <option value="Vale Real">Vale Real</option>
+                            </optgroup>
+
+                            <optgroup label="Região Vale do Rio dos Sinos">
+                                <option value="Araricá">Araricá</option>
+                                <option value="Campo Bom">Campo Bom</option>
+                                <option value="Canoas">Canoas</option>
+                                <option value="Dois Irmãos">Dois Irmãos</option>
+                                <option value="Estância Velha">Estância Velha</option>
+                                <option value="Esteio">Esteio</option>
+                                <option value="Ivoti">Ivoti</option>
+                                <option value="Nova Hartz">Nova Hartz</option>
+                                <option value="Nova Santa Rita">Nova Santa Rita</option>
+                                <option value="Novo Hamburgo">Novo Hamburgo</option>
+                                <option value="Portão">Portão</option>
+                                <option value="São Leopoldo">São Leopoldo</option>
+                                <option value="Sapiranga">Sapiranga</option>
+                                <option value="Sapucaia do Sul">Sapucaia do Sul</option>
+                            </optgroup>
+
+                            <optgroup label="Região Vale do Rio Pardo">
+                                <option value="Arroio do Tigre">Arroio do Tigre</option>
+                                <option value="Barros Cassal">Barros Cassal</option>
+                                <option value="Boqueirão do Leão">Boqueirão do Leão</option>
+                                <option value="Candelária">Candelária</option>
+                                <option value="Encruzilhada do Sul">Encruzilhada do Sul</option>
+                                <option value="Estrela Velha">Estrela Velha</option>
+                                <option value="General Câmara">General Câmara</option>
+                                <option value="Gramado Xavier">Gramado Xavier</option>
+                                <option value="Herveiras">Herveiras</option>
+                                <option value="Ibarama">Ibarama</option>
+                                <option value="Lagoão">Lagoão</option>
+                                <option value="Pantano Grande">Pantano Grande</option>
+                                <option value="Passa Sete">Passa Sete</option>
+                                <option value="Passo do Sobrado">Passo do Sobrado</option>
+                                <option value="Rio Pardo">Rio Pardo</option>
+                                <option value="Santa Cruz do Sul">Santa Cruz do Sul</option>
+                                <option value="Segredo">Segredo</option>
+                                <option value="Sinimbu">Sinimbu</option>
+                                <option value="Sobradinho">Sobradinho</option>
+                                <option value="Tunas">Tunas</option>
+                                <option value="Vale do Sol">Vale do Sol</option>
+                                <option value="Vale Verde">Vale Verde</option>
+                                <option value="Venâncio Aires">Venâncio Aires</option>
+                                <option value="Vera Cruz">Vera Cruz</option>
+                            </optgroup>
+
+                            <optgroup label="Região Vale do Taquari">
+                                <option value="Anta Gorda">Anta Gorda</option>
+                                <option value="Arroio do Meio">Arroio do Meio</option>
+                                <option value="Arvorezinha">Arvorezinha</option>
+                                <option value="Bom Retiro do Sul">Bom Retiro do Sul</option>
+                                <option value="Capitão">Capitão</option>
+                                <option value="Colinas">Colinas</option>
+                                <option value="Cruzeiro do Sul">Cruzeiro do Sul</option>
+                                <option value="Dois Lageados">Dois Lageados</option>
+                                <option value="Doutor Ricardo">Doutor Ricardo</option>
+                                <option value="Encantado">Encantado</option>
+                                <option value="Estrela">Estrela</option>
+                                <option value="Fazenda Vila Nova">Fazenda Vila Nova</option>
+                                <option value="Fontoura Xavier">Fontoura Xavier</option>
+                                <option value="Ilópolis">Ilópolis</option>
+                                <option value="Imigrante">Imigrante</option>
+                                <option value="Itapuca">Itapuca</option>
+                                <option value="Lajeado">Lajeado</option>
+                                <option value="Marques de Souza">Marques de Souza</option>
+                                <option value="Mato Leitão">Mato Leitão</option>
+                                <option value="Muçum">Muçum</option>
+                                <option value="Nova Bréscia">Nova Bréscia</option>
+                                <option value="Paverama">Paverama</option>
+                                <option value="Poço das Antas">Poço das Antas</option>
+                                <option value="Pouso Novo">Pouso Novo</option>
+                                <option value="Progresso">Progresso</option>
+                                <option value="Putinga">Putinga</option>
+                                <option value="Relvado">Relvado</option>
+                                <option value="Roca Sales">Roca Sales</option>
+                                <option value="Santa Clara do Sul">Santa Clara do Sul</option>
+                                <option value="São José do Herval">São José do Herval</option>
+                                <option value="Sério">Sério</option>
+                                <option value="Tabaí">Tabaí</option>
+                                <option value="Taquari">Taquari</option>
+                                <option value="Teutônia">Teutônia</option>
+                                <option value="Travesseiro">Travesseiro</option>
+                                <option value="Vespasiano Corrêa">Vespasiano Corrêa</option>
+                            </optgroup>
+                        </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sessao-form">
+                    <h3>ATIVIDADES MINISTERIAIS E LEGALIZAÇÃO</h3>
+                    <div class="linha-dupla">
+                        <div class="grupo-input">
+                            <label>Possui rádio?</label>
+                            <select name="possui_radio"><option value="nao">Não</option><option value="sim">Sim</option></select>
+                        </div>
+                        <div class="grupo-input">
+                            <label>Qual rádio?</label>
+                            <input type="text" name="nome_radio">
+                        </div>
+                    </div>
+                    <div class="linha-dupla">
+                        <div class="grupo-input">
+                            <label>Participa de programa de rádio?</label>
+                            <select name="participa_programa_radio"><option value="nao">Não</option><option value="sim">Sim</option></select>
+                        </div>
+                        <div class="grupo-input">
+                            <label>Qual programa?</label>
+                            <input type="text" name="nome_programa_radio">
+                        </div>
+                    </div>
+                    <div class="linha-dupla">
+                        <div class="grupo-input">
+                            <label>Apoia dependentes químicos?</label>
+                            <select name="apoia_dependentes"><option value="nao">Não</option><option value="sim">Sim</option></select>
+                        </div>
+                        <div class="grupo-input">
+                            <label>Onde?</label>
+                            <input type="text" name="local_apoio">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sessao-form">
+                    <h3>CREDENCIAS DE ACESSO</h3>
+                    <div class="grupo-input">
+                        <label>E-mail</label>
+                        <input type="email" name="email" required>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 14px; color: #555;">WhatsApp (com DDD):</label><br>
+                        <input type="text" name="telefone" placeholder="(51) 99999-9999" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div class="linha-dupla">
+                        <div class="grupo-input">
+                            <label>Senha</label>
+                            <input type="password" name="senha" required>
+                        </div>
+                        <div class="grupo-input">
+                            <label>Confirme a Senha</label>
+                            <input type="password" name="confirmar_senha" required>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+
+                <!-- Bloco de Aceite da LGPD -->
+                <div style="margin-top: 25px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; padding: 15px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #eee;">
+                    <!-- O required nativo do HTML já impede o envio se não marcar -->
+                    <input type="checkbox" name="aceitou_lgpd" id="aceitou_lgpd" value="1" required style="width: 22px; height: 22px; cursor: pointer;">
+                    <label for="aceitou_lgpd" style="font-size: 14px; color: #444; cursor: pointer; line-height: 1.4;">
+                        Aceito os termos de uso de privacidade conforme a LGPD. <a href="lgpd.html" target="_blank" style="color: var(--azul-escuro); font-weight: bold; text-decoration: underline;">LEIA AQUI A LGPD</a>
+                    </label>
+                </div>
+
+                <!-- Botão nasce com o atributo "disabled" (desativado) -->
+                <button type="submit" id="btn_submit" class="btn-cadastrar" disabled>Cadastrar Igreja</button>
+
+                <!-- Script para destravar a cor do botão na mesma hora -->
+                <script>
+                    const checkboxLgpd = document.getElementById('aceitou_lgpd');
+                    const btnSubmit = document.getElementById('btn_submit');
+
+                    checkboxLgpd.addEventListener('change', function() {
+                        btnSubmit.disabled = !this.checked;
+                    });
+                </script>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+         <div>
+             <a href="index.html">HOME</a>
+            <a href="sobre.html">SOBRE NÓS</a>
+            <a href="como-funicona.html">COMO FUNCIONA</a>
+            <a href="cadastro.html">CADASTRE-SE</a>
+            <a href="login.html">LOGIN</a>
+            <a href="login-admin.html" style="color: var(--azul-claro);">ADMINISTRATIVO</a>
+            <a href="contato.html">CONTATO</a>
+        </div>
+        <div>
+            <p>Iinstitutoaliancacrista@gmail.com</p>
+            <p>&copy; 2026 Instituto aliança Cristã. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bibliotecas do Select2 e jQuery -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <!-- Script para ativar a busca no campo de cidade -->
+        <script>
+                $(document).ready(function() {
+                // Pega o campo pelo ID e aplica o Select2
+                $('#cidade').select2({
+                placeholder: "Digite para buscar a cidade...",
+                allowClear: true,
+                width: '100%' // Garante que a caixa ocupe o espaço correto na tela
+                });
+            });
+        </script>
+</body>
+</html>
